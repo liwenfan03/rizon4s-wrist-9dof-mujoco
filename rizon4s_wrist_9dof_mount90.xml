@@ -1,0 +1,160 @@
+<mujoco model="rizon4s_wrist_9dof_mount90">
+  <!-- Flexiv Rizon 4s + two-axis wrist + linear probe, 9-DoF.  Units: metres, radians, kilograms.  See README.md. -->
+  <compiler angle="radian" meshdir="meshes" autolimits="true"/>
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic"/>
+
+  <default>
+    <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2"/></default>
+    <!-- colliders: collide with the environment (conaffinity 1), not with each other (contype 2) -->
+    <default class="collision"><geom contype="2" conaffinity="1" group="3" rgba="0.9 0.5 0.1 0.5"/></default>
+  </default>
+
+  <asset>
+    <material name="cover" rgba="0.9699 0.9699 0.9699 1"/>
+    <material name="rgb_020_148_158" rgba="0.08 0.58 0.62 1"/>
+    <material name="rgb_026_087_173" rgba="0.1 0.34 0.68 1"/>
+    <material name="rgb_041_048_059" rgba="0.16 0.19 0.23 1"/>
+    <material name="rgb_235_097_020" rgba="0.92 0.38 0.08 1"/>
+    <material name="robot" rgba="0.4874 0.4874 0.5277 1"/>
+    <mesh name="base_link_shell_robot" file="visual/base_link_shell_robot.stl"/>
+    <mesh name="collision_base_link" file="collision/base_link.stl"/>
+    <mesh name="link1_shell_robot" file="visual/link1_shell_robot.stl"/>
+    <mesh name="link1_shell_cover" file="visual/link1_shell_cover.stl"/>
+    <mesh name="link1_ring_cover" file="visual/link1_ring_cover.stl"/>
+    <mesh name="collision_link1" file="collision/link1.stl"/>
+    <mesh name="link2_shell_cover" file="visual/link2_shell_cover.stl"/>
+    <mesh name="link2_shell_robot" file="visual/link2_shell_robot.stl"/>
+    <mesh name="link2_ring_cover" file="visual/link2_ring_cover.stl"/>
+    <mesh name="collision_link2" file="collision/link2.stl"/>
+    <mesh name="link3_shell_cover" file="visual/link3_shell_cover.stl"/>
+    <mesh name="link3_shell_robot" file="visual/link3_shell_robot.stl"/>
+    <mesh name="link3_ring_cover" file="visual/link3_ring_cover.stl"/>
+    <mesh name="collision_link3" file="collision/link3.stl"/>
+    <mesh name="link4_shell_robot" file="visual/link4_shell_robot.stl"/>
+    <mesh name="link4_shell_cover" file="visual/link4_shell_cover.stl"/>
+    <mesh name="link4_ring_cover" file="visual/link4_ring_cover.stl"/>
+    <mesh name="collision_link4" file="collision/link4.stl"/>
+    <mesh name="link5_shell_cover" file="visual/link5_shell_cover.stl"/>
+    <mesh name="link5_shell_robot" file="visual/link5_shell_robot.stl"/>
+    <mesh name="link5_ring_cover" file="visual/link5_ring_cover.stl"/>
+    <mesh name="collision_link5" file="collision/link5.stl"/>
+    <mesh name="link6_shell_cover" file="visual/link6_shell_cover.stl"/>
+    <mesh name="link6_shell_robot" file="visual/link6_shell_robot.stl"/>
+    <mesh name="link6_ring_cover" file="visual/link6_ring_cover.stl"/>
+    <mesh name="collision_link6" file="collision/link6.stl"/>
+    <mesh name="link7_shell_robot" file="visual/link7_shell_robot.stl"/>
+    <mesh name="link7_ring_cover" file="visual/link7_ring_cover.stl"/>
+    <mesh name="collision_link7" file="collision/link7.stl"/>
+    <mesh name="wrist_base_mount90" file="visual/wrist_base_mount90.stl"/>
+    <mesh name="wrist_pitch_link" file="visual/wrist_pitch_link.stl"/>
+    <mesh name="probe_roll_output" file="visual/probe_roll_output.stl"/>
+    <mesh name="linear_probe" file="visual/linear_probe.stl"/>
+  </asset>
+
+  <worldbody>
+    <body name="base_link">
+      <inertial pos="0.0002 -0.0007 0.0871" mass="3.788" fullinertia="0.0182 0.0184 0.01 0 0 0.0001"/>
+      <geom class="visual" mesh="base_link_shell_robot" material="robot"/>
+      <geom class="collision" name="base_link_collision" type="mesh" mesh="collision_base_link"/>
+      <body name="link1" pos="0 0 0.155" quat="0 0 0 1">
+        <inertial pos="0.0001 0.0035 0.15" mass="3.596" fullinertia="0.0274 0.0273 0.0071 0 0 0.0011"/>
+        <joint name="joint1" axis="0 0 1" range="-2.8798 2.8798"/>
+        <geom class="visual" mesh="link1_shell_robot" material="robot"/>
+        <geom class="visual" mesh="link1_shell_cover" material="cover"/>
+        <geom class="visual" mesh="link1_ring_cover" material="cover"/>
+        <geom class="collision" name="link1_collision" type="mesh" mesh="collision_link1"/>
+        <body name="link2" pos="0 0.03 0.21">
+          <inertial pos="-0.0003 0.0361 0.0998" mass="2.69" fullinertia="0.023 0.0239 0.0036 0 0 -9.999998e-05"/>
+          <joint name="joint2" axis="0 1 0" range="-2.3562 2.3562"/>
+          <geom class="visual" mesh="link2_shell_cover" material="cover"/>
+          <geom class="visual" mesh="link2_shell_robot" material="robot"/>
+          <geom class="visual" mesh="link2_ring_cover" material="cover"/>
+          <geom class="collision" name="link2_collision" type="mesh" mesh="collision_link2"/>
+          <body name="link3" pos="0 0.035 0.205">
+            <inertial pos="-0.0123 -0.0012 0.1366" mass="2.354" fullinertia="0.0143 0.0137 0.004 0.0001000007 -0.0015 -0.0005"/>
+            <joint name="joint3" axis="0 0 1" range="-3.0543 3.0543"/>
+            <geom class="visual" mesh="link3_shell_cover" material="cover"/>
+            <geom class="visual" mesh="link3_shell_robot" material="robot"/>
+            <geom class="visual" mesh="link3_ring_cover" material="cover"/>
+            <geom class="collision" name="link3_collision" type="mesh" mesh="collision_link3"/>
+            <body name="link4" pos="-0.02 -0.03 0.19" quat="0 0 0 1">
+              <inertial pos="-0.0129 0.0313 0.1034" mass="2.354" fullinertia="0.018 0.0184 0.003 0.0001000001 -0.0016 -0.0012"/>
+              <joint name="joint4" axis="0 1 0" range="-1.9548 2.7751"/>
+              <geom class="visual" mesh="link4_shell_robot" material="robot"/>
+              <geom class="visual" mesh="link4_shell_cover" material="cover"/>
+              <geom class="visual" mesh="link4_ring_cover" material="cover"/>
+              <geom class="collision" name="link4_collision" type="mesh" mesh="collision_link4"/>
+              <body name="link5" pos="-0.02 0.025 0.195" quat="0 0 0 1">
+                <inertial pos="0.0003 0.0014 0.1363" mass="2.31" fullinertia="0.0142 0.0135 0.0037 0 0 0.0005000001"/>
+                <joint name="joint5" axis="0 0 1" range="-3.0543 3.0543"/>
+                <geom class="visual" mesh="link5_shell_cover" material="cover"/>
+                <geom class="visual" mesh="link5_shell_robot" material="robot"/>
+                <geom class="visual" mesh="link5_ring_cover" material="cover"/>
+                <geom class="collision" name="link5_collision" type="mesh" mesh="collision_link5"/>
+                <body name="link6" pos="0 0.03 0.19">
+                  <inertial pos="0.0202 0.0596 0.0724" mass="2.223" fullinertia="0.008500001 0.009 0.0042 0.0003999996 0.0012 0.0018"/>
+                  <joint name="joint6" axis="0 1 0" range="-1.4835 4.6251"/>
+                  <geom class="visual" mesh="link6_shell_cover" material="cover"/>
+                  <geom class="visual" mesh="link6_shell_robot" material="robot"/>
+                  <geom class="visual" mesh="link6_ring_cover" material="cover"/>
+                  <geom class="collision" name="link6_collision" type="mesh" mesh="collision_link6"/>
+                  <body name="link7" pos="-0.015 0.073 0.11" quat="0.7071067811 0 -0.7071067813 0">
+                    <inertial pos="0 9.999999e-05 0.0544" mass="1.403" fullinertia="0.0032 0.0032 0.0018 0 0 0"/>
+                    <joint name="joint7" axis="0 0 1" range="-3.0543 3.0543"/>
+                    <geom class="visual" mesh="link7_shell_robot" material="robot"/>
+                    <geom class="visual" mesh="link7_ring_cover" material="cover"/>
+                    <geom class="collision" name="link7_collision" type="mesh" mesh="collision_link7"/>
+                    <body name="flange" pos="0 0 0.124" quat="0 0 0 1">
+                      <inertial pos="0 0 0" mass="0.0001" diaginertia="0 0 0"/>
+                      <body name="wrist_base" pos="-5e-05 -0.0028 0.0638993" quat="0.4999999999 -0.5 0.5 0.5000000001">
+                        <inertial pos="0 0.01 0.03" mass="0.4468966" fullinertia="0.0003128273 0.0003128274 0.0003128274 -2.904994e-11 -7.086279e-11 -8.190488e-12"/>
+                        <geom class="visual" mesh="wrist_base_mount90" material="rgb_041_048_059"/>
+                        <geom class="collision" name="wrist_base_collision" type="box" size="0.0475 0.041 0.05" pos="0 0.01 0.03"/>
+                        <body name="wrist_pitch_link" pos="0 0.0324 0.0605">
+                          <inertial pos="0 -0.01 -0.015" mass="0.2731034" fullinertia="0.0001911722 0.0001911723 0.0001911722 -3.099442e-11 -2.035706e-11 -7.955129e-12"/>
+                          <joint name="wrist_pitch_joint" axis="0 1 0" range="-1.570796 1.570796"/>
+                          <geom class="visual" mesh="wrist_pitch_link" material="rgb_235_097_020"/>
+                          <geom class="collision" name="wrist_pitch_link_collision" type="box" size="0.04 0.035 0.0375" pos="0 -0.01 -0.015"/>
+                          <body name="probe_roll_output" pos="0 -0.0327 -0.0228">
+                            <inertial pos="0 0.0003 0.0388" mass="0.15125" fullinertia="0.0001058749 0.0001058749 0.000105875 0 0 0"/>
+                            <joint name="wrist_roll_joint" axis="0 0 1" range="-3.141593 3.141593"/>
+                            <geom class="visual" mesh="probe_roll_output" material="rgb_026_087_173"/>
+                            <geom class="collision" name="probe_roll_output_collision" type="cylinder" size="0.035 0.008" pos="0 0.0003 0.0388"/>
+                            <body name="linear_probe" pos="0.0019454 2.51e-05 0.1072734" quat="0 0 1 0">
+                              <inertial pos="0 0 -0.13129" mass="0.33275" fullinertia="0.0002329248 0.0002329248 0.000232925 0 0 0"/>
+                              <geom class="visual" mesh="linear_probe" material="rgb_020_148_158"/>
+                              <geom class="collision" name="acoustic_face" type="box" size="0.0138214 0.0210673 0.00125" pos="0 0 -0.13129" friction="0.01 0.005 0.0001" solref="0.02 0.5"/>
+                              <site name="acoustic_tcp" pos="0 0 -0.13254" size="0.004" rgba="1 0.2 0.2 1" group="4"/>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- torque motors; control range = effort limit -->
+  <actuator>
+    <motor name="joint1" joint="joint1" ctrlrange="-123 123"/>
+    <motor name="joint2" joint="joint2" ctrlrange="-123 123"/>
+    <motor name="joint3" joint="joint3" ctrlrange="-64 64"/>
+    <motor name="joint4" joint="joint4" ctrlrange="-64 64"/>
+    <motor name="joint5" joint="joint5" ctrlrange="-39 39"/>
+    <motor name="joint6" joint="joint6" ctrlrange="-39 39"/>
+    <motor name="joint7" joint="joint7" ctrlrange="-39 39"/>
+    <motor name="wrist_pitch_joint" joint="wrist_pitch_joint" ctrlrange="-12 12"/>
+    <motor name="wrist_roll_joint" joint="wrist_roll_joint" ctrlrange="-12 12"/>
+  </actuator>
+
+  <keyframe>
+    <!-- probe straight down, wrist at zero -->
+    <key name="home" qpos="0.238909299 -0.7091167865 0.3376531284 1.449275634 -1.46227207 -0.530977864 0.6441935146 0 0"/>
+  </keyframe>
+</mujoco>
