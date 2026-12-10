@@ -1,4 +1,6 @@
-# Rizon 4s + 两轴 wrist + 探头：9-DoF 的 MuJoCo 模型（0° 和 90° mount）
+# Rizon 4s + 两轴 wrist：9-DoF 的 MuJoCo 模型（0° 和 90° mount）
+
+> **末端工具默认不装。** 线阵探头的 body `linear_probe` 在两个 XML 里都被注释掉了（在 body `probe_roll_output` 里），因为不同项目装的末端不同。要用探头，把那段注释去掉即可，`acoustic_tcp` 也会回来。工具的安装点是 site `tool_flange`（roll 输出件远端面的中心，z 沿 roll 轴朝外）。下面带「探头」的描述都是指去掉注释以后。
 
 Flexiv Rizon 4s（J1–J7）加两轴 wrist（J8 pitch、J9 roll）和线阵探头，一共 9 个转动关节。两种安装方式各一个模型：
 
@@ -33,7 +35,7 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
         mujoco.mj_step(model, data)
         viewer.sync()
 
-print(data.site("acoustic_tcp").xpos)       # 探头声学面中心
+print(data.site("tool_flange").xpos)        # 工具安装面中心（去掉探头注释后还有 acoustic_tcp）
 ```
 
 ## 模型里有什么
@@ -50,9 +52,10 @@ print(data.site("acoustic_tcp").xpos)       # 探头声学面中心
 | 8 | `wrist_pitch_joint`（J8） | y | ±1.5708 | ±12 |
 | 9 | `wrist_roll_joint`（J9） | z | ±3.1416 | ±12 |
 
-- **连杆**：`base_link`、`link1`–`link7`、`flange`、`wrist_base`、`wrist_pitch_link`、`probe_roll_output`、`linear_probe`。总质量 21.922 kg，法兰以外 1.204 kg。
+- **连杆**：`base_link`、`link1`–`link7`、`flange`、`wrist_base`、`wrist_pitch_link`、`probe_roll_output`、`linear_probe`。总质量 21.922 kg，法兰以外 1.204 kg（都含探头；探头注释掉以后法兰以外是 0.871 kg）。
 - **电机**：每个关节一个力矩电机，名字和关节相同，`data.ctrl` 的顺序就是上表的顺序。没有位置控制器。
-- **site `acoustic_tcp`**：探头声学面的中心，朝向和 `linear_probe` 相同；探头沿它的 −z 方向指向被扫描的表面。
+- **site `tool_flange`**：在 `probe_roll_output` 上，位置 (0, 0, 0.197) m，是 roll 输出件远端面的中心，z 沿 roll 轴朝外。末端工具装在这里。
+- **site `acoustic_tcp`**（只有去掉探头注释后才有）：探头声学面的中心，朝向和 `linear_probe` 相同；探头沿它的 −z 方向指向被扫描的表面。
 - **keyframe `home`**：探头竖直朝下、J8 = J9 = 0。两个 mount 的 Home 关节角不同，但探头位姿相同，声学面中心在基座坐标系的 (0.6780, 0.0506, 0.2231) m。
 - **基座**：`base_link` 固定在世界坐标原点，z 向上。
 

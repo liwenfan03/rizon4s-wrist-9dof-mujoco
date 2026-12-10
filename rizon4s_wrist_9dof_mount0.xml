@@ -1,5 +1,5 @@
 <mujoco model="rizon4s_wrist_9dof_mount0">
-  <!-- Flexiv Rizon 4s + two-axis wrist + linear probe, 9-DoF.  Units: metres, radians, kilograms.  See README.md. -->
+  <!-- Flexiv Rizon 4s + two-axis wrist, 9-DoF (linear probe commented out, see body probe_roll_output).  Units: metres, radians, kilograms.  See README.md. -->
   <compiler angle="radian" meshdir="meshes" autolimits="true"/>
   <option timestep="0.001" integrator="implicitfast" cone="elliptic"/>
 
@@ -121,12 +121,17 @@
                             <joint name="wrist_roll_joint" axis="0 0 1" range="-3.141593 3.141593"/>
                             <geom class="visual" mesh="probe_roll_output" material="rgb_026_087_173"/>
                             <geom class="collision" name="probe_roll_output_collision" type="cylinder" size="0.035 0.008" pos="0 0.0003 0.0388"/>
+                            <site name="tool_flange" pos="0 0 0.197" size="0.004" rgba="0.2 0.8 0.2 1" group="4"/>
+                            <!-- Linear ultrasound probe: commented out so the model is a bare 9-DoF arm (the end effector depends
+                                 on the project). To use the probe again, uncomment this body; it adds the site acoustic_tcp. -->
+                            <!--
                             <body name="linear_probe" pos="0.0019454 2.51e-05 0.1072734" quat="0 0 1 0">
                               <inertial pos="0 0 -0.13129" mass="0.33275" fullinertia="0.0002329248 0.0002329248 0.000232925 0 0 0"/>
                               <geom class="visual" mesh="linear_probe" material="rgb_020_148_158"/>
                               <geom class="collision" name="acoustic_face" type="box" size="0.0138214 0.0210673 0.00125" pos="0 0 -0.13129" friction="0.01 0.005 0.0001" solref="0.02 0.5"/>
                               <site name="acoustic_tcp" pos="0 0 -0.13254" size="0.004" rgba="1 0.2 0.2 1" group="4"/>
                             </body>
+                            -->
                           </body>
                         </body>
                       </body>
@@ -155,7 +160,7 @@
   </actuator>
 
   <keyframe>
-    <!-- probe straight down, wrist at zero -->
+    <!-- wrist roll axis straight down, wrist at zero -->
     <key name="home" qpos="0.184562057 -0.4191052768 0.07378673099 1.293644994 -0.03030448161 0.1408782353 0.2562393511 0 0"/>
   </keyframe>
 </mujoco>
